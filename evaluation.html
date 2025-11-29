@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقييم المادة</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="evaluation-container">
+        <header class="eval-header">
+            <button onclick="goHome()" class="home-btn">🏠 العودة للرئيسية</button>
+            <h2 id="subjectTitle">تقييم المادة</h2>
+        </header>
+
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="openTab('rating', this)">التقييم ⭐</button>
+            <button class="tab-btn" onclick="openTab('awareness', this)">الوعي الذاتي 💭</button>
+            <button class="tab-btn" onclick="openTab('beforeafter', this)">قبل/بعد 📊</button>
+            <button class="tab-btn" onclick="openTab('improvement', this)">خطة التحسين 🎯</button>
+        </div>
+
+        <!-- Tab 1: التقييم -->
+        <div id="rating" class="tab-content active">
+            <div class="rating-section">
+                <h3>مستوى الفهم</h3>
+                <div class="rating-buttons" data-rating="understanding">
+                    <button class="rating-btn" data-value="1">1</button>
+                    <button class="rating-btn" data-value="2">2</button>
+                    <button class="rating-btn" data-value="3">3</button>
+                    <button class="rating-btn" data-value="4">4</button>
+                    <button class="rating-btn" data-value="5">5</button>
+                    <button class="rating-btn" data-value="6">6</button>
+                    <button class="rating-btn" data-value="7">7</button>
+                    <button class="rating-btn" data-value="8">8</button>
+                    <button class="rating-btn" data-value="9">9</button>
+                    <button class="rating-btn" data-value="10">10</button>
+                </div>
+            </div>
+
+            <div class="rating-section">
+                <h3>مستوى الحفظ</h3>
+                <div class="rating-buttons" data-rating="memorization">
+                    <button class="rating-btn" data-value="1">1</button>
+                    <button class="rating-btn" data-value="2">2</button>
+                    <button class="rating-btn" data-value="3">3</button>
+                    <button class="rating-btn" data-value="4">4</button>
+                    <button class="rating-btn" data-value="5">5</button>
+                    <button class="rating-btn" data-value="6">6</button>
+                    <button class="rating-btn" data-value="7">7</button>
+                    <button class="rating-btn" data-value="8">8</button>
+                    <button class="rating-btn" data-value="9">9</button>
+                    <button class="rating-btn" data-value="10">10</button>
+                </div>
+            </div>
+
+            <div class="rating-section">
+                <h3>حل الأسئلة</h3>
+                <div class="rating-buttons" data-rating="problemSolving">
+                    <button class="rating-btn" data-value="1">1</button>
+                    <button class="rating-btn" data-value="2">2</button>
+                    <button class="rating-btn" data-value="3">3</button>
+                    <button class="rating-btn" data-value="4">4</button>
+                    <button class="rating-btn" data-value="5">5</button>
+                    <button class="rating-btn" data-value="6">6</button>
+                    <button class="rating-btn" data-value="7">7</button>
+                    <button class="rating-btn" data-value="8">8</button>
+                    <button class="rating-btn" data-value="9">9</button>
+                    <button class="rating-btn" data-value="10">10</button>
+                </div>
+            </div>
+
+            <div class="rating-section">
+                <h3>الانتظام</h3>
+                <div class="rating-buttons" data-rating="consistency">
+                    <button class="rating-btn" data-value="1">1</button>
+                    <button class="rating-btn" data-value="2">2</button>
+                    <button class="rating-btn" data-value="3">3</button>
+                    <button class="rating-btn" data-value="4">4</button>
+                    <button class="rating-btn" data-value="5">5</button>
+                    <button class="rating-btn" data-value="6">6</button>
+                    <button class="rating-btn" data-value="7">7</button>
+                    <button class="rating-btn" data-value="8">8</button>
+                    <button class="rating-btn" data-value="9">9</button>
+                    <button class="rating-btn" data-value="10">10</button>
+                </div>
+            </div>
+
+            <div class="text-question">
+                <h3>أكتر نقطة محتاجة شغل؟ ❗</h3>
+                <textarea id="weakPoint" placeholder="اكتب هنا..." rows="6"></textarea>
+            </div>
+        </div>
+
+        <!-- Tab 2: الوعي الذاتي -->
+        <div id="awareness" class="tab-content">
+            <div class="awareness-section">
+                <h3>إيه أكتر حاجة مضايقاني في المادة دي؟</h3>
+                <textarea class="awareness-textarea" data-key="bothering" placeholder="اكتب هنا..." rows="4"></textarea>
+            </div>
+
+            <div class="awareness-section">
+                <h3>إيه اللي خلاني متمكن فيها الفترة اللي فاتت؟</h3>
+                <textarea class="awareness-textarea" data-key="strength" placeholder="اكتب هنا..." rows="4"></textarea>
+            </div>
+
+            <div class="awareness-section">
+                <h3>إيه واحد درس لو ظبّطته الدنيا هتفرق معايا؟</h3>
+                <textarea class="awareness-textarea" data-key="criticalLesson" placeholder="اكتب هنا..." rows="4"></textarea>
+            </div>
+
+            <div class="awareness-section">
+                <h3>لو هبدأ من بكرة ببرنامج صغير للمادة... إيه أول 3 خطوات؟</h3>
+                <textarea class="awareness-textarea" data-key="firstSteps" placeholder="اكتب هنا..." rows="4"></textarea>
+            </div>
+
+            <div class="awareness-section">
+                <h3>إيه الغلطة اللي خلتني ضعيف مش عايز أكررها تاني؟</h3>
+                <textarea class="awareness-textarea" data-key="mistake" placeholder="اكتب هنا..." rows="4"></textarea>
+            </div>
+
+            <div class="awareness-section">
+                <h3>إيه أكتر حاجة هتساعدني أفهم المادة؟</h3>
+                <textarea class="awareness-textarea" data-key="help" placeholder="اكتب هنا..." rows="4"></textarea>
+            </div>
+        </div>
+
+        <!-- Tab 3: قبل/بعد -->
+        <div id="beforeafter" class="tab-content">
+            <div class="beforeafter-container">
+                <div class="before-section">
+                    <h3>قبل</h3>
+                    <div class="beforeafter-item">
+                        <label>تقييم رقمي: مستواي العام في المادة (1-10)</label>
+                        <div class="rating-buttons" data-rating="beforeRating">
+                            <button class="rating-btn" data-value="1">1</button>
+                            <button class="rating-btn" data-value="2">2</button>
+                            <button class="rating-btn" data-value="3">3</button>
+                            <button class="rating-btn" data-value="4">4</button>
+                            <button class="rating-btn" data-value="5">5</button>
+                            <button class="rating-btn" data-value="6">6</button>
+                            <button class="rating-btn" data-value="7">7</button>
+                            <button class="rating-btn" data-value="8">8</button>
+                            <button class="rating-btn" data-value="9">9</button>
+                            <button class="rating-btn" data-value="10">10</button>
+                        </div>
+                    </div>
+                    <div class="beforeafter-item">
+                        <label>إحساسي تجاه المادة</label>
+                        <input type="text" class="beforeafter-input" data-key="beforeFeeling" placeholder="اكتب هنا...">
+                    </div>
+                    <div class="beforeafter-item">
+                        <label>أكبر مشكلة اوقفة قدامي</label>
+                        <textarea class="beforeafter-textarea" data-key="beforeProblem" placeholder="اكتب هنا..." rows="4"></textarea>
+                    </div>
+                    <div class="beforeafter-item">
+                        <label>مجموع ساعات المذاكرة الأسبوع ده</label>
+                        <input type="text" class="beforeafter-input" data-key="beforeHours" placeholder="اكتب هنا...">
+                    </div>
+                </div>
+
+                <div class="after-section">
+                    <h3>بعد</h3>
+                    <div class="beforeafter-item">
+                        <label>تقييم رقمي: مستواي العام في المادة (1-10)</label>
+                        <div class="rating-buttons" data-rating="afterRating">
+                            <button class="rating-btn" data-value="1">1</button>
+                            <button class="rating-btn" data-value="2">2</button>
+                            <button class="rating-btn" data-value="3">3</button>
+                            <button class="rating-btn" data-value="4">4</button>
+                            <button class="rating-btn" data-value="5">5</button>
+                            <button class="rating-btn" data-value="6">6</button>
+                            <button class="rating-btn" data-value="7">7</button>
+                            <button class="rating-btn" data-value="8">8</button>
+                            <button class="rating-btn" data-value="9">9</button>
+                            <button class="rating-btn" data-value="10">10</button>
+                        </div>
+                    </div>
+                    <div class="beforeafter-item">
+                        <label>إحساسي تجاه المادة</label>
+                        <input type="text" class="beforeafter-input" data-key="afterFeeling" placeholder="اكتب هنا...">
+                    </div>
+                    <div class="beforeafter-item">
+                        <label>الحاجة اللي اتحسنت فعلاً</label>
+                        <textarea class="beforeafter-textarea" data-key="afterImprovement" placeholder="اكتب هنا..." rows="4"></textarea>
+                    </div>
+                    <div class="beforeafter-item">
+                        <label>أكتر تمرين أو طريقة فرقت معايا</label>
+                        <textarea class="beforeafter-textarea" data-key="afterMethod" placeholder="اكتب هنا..." rows="4"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="motivational-message blue">
+                ده هيديكم إحساس التقدم الحقيقي 🎯
+            </div>
+        </div>
+
+        <!-- Tab 4: خطة التحسين -->
+        <div id="improvement" class="tab-content">
+            <div class="improvement-section">
+                <h3>خطوة صغيرة هعملها كل يوم للمادة</h3>
+                <textarea class="improvement-textarea" data-key="dailyStep" placeholder="اكتب هنا..." rows="4"></textarea>
+            </div>
+
+            <div class="improvement-section">
+                <h3>خطوة أسبوعية</h3>
+                <textarea class="improvement-textarea" data-key="weeklyStep" placeholder="اكتب هنا..." rows="4"></textarea>
+            </div>
+
+            <div class="improvement-section">
+                <h3>خطوة للطوارئ لو اتزنقت</h3>
+                <textarea class="improvement-textarea" data-key="emergencyStep" placeholder="اكتب هنا..." rows="4"></textarea>
+            </div>
+
+            <div class="motivational-message purple">
+                اوثق إنك قادر إنك تكون الأحسن من نفسك دايماً 💪
+            </div>
+
+            <div class="self-evaluation-section">
+                <h3>التقييم النفسي العام</h3>
+                
+                <div class="self-eval-item">
+                    <h4>أنا راضي عن شغلي الفترة اللي فاتت؟ ليه؟</h4>
+                    <textarea class="self-eval-textarea" data-key="satisfaction" placeholder="اكتب هنا..." rows="3"></textarea>
+                </div>
+
+                <div class="self-eval-item">
+                    <h4>أكتر عادة كويسة عملتها</h4>
+                    <textarea class="self-eval-textarea" data-key="goodHabit" placeholder="اكتب هنا..." rows="3"></textarea>
+                </div>
+
+                <div class="self-eval-item">
+                    <h4>عادة عايز أتخلص منها</h4>
+                    <textarea class="self-eval-textarea" data-key="badHabit" placeholder="اكتب هنا..." rows="3"></textarea>
+                </div>
+
+                <div class="self-eval-item yellow-bg">
+                    <h4>رسالة دعم لنفسي</h4>
+                    <textarea class="self-eval-textarea" data-key="supportMessage" placeholder="اكتب هنا..." rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="motivational-message pink">
+                أسئلة قصيرة تساعدك تحس بنفسك... 🌟
+            </div>
+        </div>
+    </div>
+
+    <script src="evaluation.js"></script>
+</body>
+</html>
+
